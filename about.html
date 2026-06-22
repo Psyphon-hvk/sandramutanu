@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Sandra Mutanu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 46vh;
+      display: flex; align-items: flex-end;
+      padding: 8rem 4rem 4.5rem;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; width: 560px; height: 560px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,154,0.12) 0%, transparent 70%);
+      top: -120px; right: -60px; pointer-events: none;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(42,124,111,0.07) 0%, transparent 70%);
+      bottom: -60px; left: 8%; pointer-events: none;
+    }
+    .page-hero-inner { position: relative; z-index: 1; max-width: 700px; }
+    .page-hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0; animation: fadeUp 0.9s var(--ease) 0.2s forwards;
+    }
+    .page-hero-eyebrow::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--teal);
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif); font-weight: 300;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      line-height: 1.08; color: var(--ink);
+      opacity: 0; animation: fadeUp 1s var(--ease) 0.4s forwards;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--blush); }
+    .page-hero-sub {
+      margin-top: 1.5rem;
+      font-size: 0.95rem; font-weight: 300;
+      line-height: 1.8; color: var(--ink-soft);
+      opacity: 0; animation: fadeUp 1s var(--ease) 0.6s forwards;
+    }
+
+    /* ── ABOUT ── */
+    #about { padding: 8rem 4rem; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 6rem; align-items: start; max-width: 1100px;
+    }
+    .about-left-sticky { position: sticky; top: 7rem; }
+
+    /* ── PHOTO ── */
+    .photo-frame {
+      position: relative;
+      margin-top: 2.5rem;
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 120px 120px 40px 120px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .photo-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(42,124,111,0.07) 100%);
+      pointer-events: none;
+    }
+    .photo-badge {
+      position: absolute; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.55rem 1.2rem;
+      display: flex; align-items: center; gap: 0.55rem;
+      box-shadow: 0 6px 24px rgba(43,40,37,0.1);
+      white-space: nowrap; z-index: 2;
+    }
+    .photo-badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--teal); animation: pulse 2s ease infinite; flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:.6}
+    }
+    .photo-badge-text { font-size: 0.68rem; letter-spacing: 0.1em; color: var(--ink); }
+
+    /* Contact strip under photo */
+    .about-contact-strip {
+      margin-top: 2rem;
+      display: flex; flex-direction: column; gap: 0.55rem;
+    }
+    .contact-line {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.78rem; color: var(--ink-soft); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-line:hover { color: var(--teal); }
+    .contact-line svg { flex-shrink: 0; color: var(--teal); }
+
+    /* ── ABOUT CONTENT ── */
+    .about-intro {
+      font-family: var(--font-serif); font-size: 1.45rem;
+      font-weight: 300; line-height: 1.65; color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .about-body {
+      font-size: 0.97rem; line-height: 1.95;
+      color: var(--ink-soft); margin-bottom: 1.6rem;
+    }
+    .about-pull {
+      border-left: 2px solid var(--blush);
+      padding: 0.75rem 0 0.75rem 1.5rem;
+      margin: 2.2rem 0;
+    }
+    .about-pull p {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 1.12rem; line-height: 1.65;
+      color: var(--ink); font-weight: 300;
+    }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .tag {
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-soft); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.5rem 1.1rem;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .tag:hover { border-color: var(--teal); color: var(--teal); }
+    .tag.teal { background: var(--teal-light); border-color: var(--teal-mid); color: var(--teal); }
+
+    /* ── STATS STRIP ── */
+    #stats {
+      padding: 5rem 4rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 2rem; max-width: 1100px;
+    }
+    .stat-block {}
+    .stat-big {
+      font-family: var(--font-serif); font-size: 3rem;
+      font-weight: 300; color: var(--ink); line-height: 1;
+    }
+    .stat-big span { color: var(--teal); }
+    .stat-label {
+      font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-faint); margin-top: 0.5rem;
+    }
+
+   /* ── EXPERIENCE ── */
+#experience { padding: 7rem 4rem; }
+.exp-inner { max-width: 1100px; }
+.exp-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 3rem;
+}
+.exp-card {
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 2.2rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.exp-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--teal); border-radius: 3px 0 0 3px;
+}
+.exp-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(43,40,37,0.07); }
+
+.exp-logo-wrap {
+  position: absolute; top: 1.6rem; right: 1.6rem;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(43,40,37,0.06);
+  overflow: hidden;
+}
+.exp-logo-wrap img {
+  width: 70%; height: 70%;
+  object-fit: contain;
+}
+
+.exp-head { padding-right: 3.6rem; }
+
+.exp-period {
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem;
+}
+.exp-title {
+  font-family: var(--font-serif); font-size: 1.1rem;
+  font-weight: 400; color: var(--ink); margin-bottom: 0.3rem;
+}
+.exp-org {
+  font-size: 0.8rem; color: var(--ink-soft);
+  margin-bottom: 1.2rem;
+}
+.exp-bullets { list-style: none; padding: 0; margin: 0; }
+.exp-bullets li {
+  font-size: 0.85rem; color: var(--ink-soft);
+  line-height: 1.75; padding: 0.25rem 0;
+  padding-left: 1.1rem; position: relative;
+}
+.exp-bullets li::before {
+  content: '—'; position: absolute; left: 0;
+  color: var(--blush); font-size: 0.7rem;
+}
+
+    /* ── LEADERSHIP ── */
+    #leadership-section { padding: 6rem 4rem; background: var(--surface); }
+    .lead-inner { max-width: 1100px; }
+    .lead-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .lead-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.2rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .lead-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(43,40,37,0.07); }
+    .lead-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+    .lead-period {
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem;
+    }
+    .lead-title {
+      font-family: var(--font-serif); font-size: 1.1rem;
+      font-weight: 400; color: var(--ink); margin-bottom: 0.3rem;
+    }
+    .lead-org { font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 1.2rem; }
+    .lead-bullets { list-style: none; padding: 0; margin: 0; }
+    .lead-bullets li {
+      font-size: 0.85rem; color: var(--ink-soft);
+      line-height: 1.75; padding: 0.25rem 0;
+      padding-left: 1.1rem; position: relative;
+    }
+    .lead-bullets li::before {
+      content: '—'; position: absolute; left: 0;
+      color: var(--teal); font-size: 0.7rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education { padding: 7rem 4rem; }
+    .edu-inner { max-width: 1100px; }
+    .edu-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+    .edu-item {
+      display: grid; grid-template-columns: 160px 1fr;
+      gap: 2rem; align-items: start;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-years {
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--ink-faint);
+      padding-top: 0.2rem;
+    }
+    .edu-name {
+      font-family: var(--font-serif); font-size: 1.1rem;
+      font-weight: 400; color: var(--ink); margin-bottom: 0.25rem;
+    }
+    .edu-qualification {
+      font-size: 0.82rem; color: var(--teal);
+      letter-spacing: 0.05em; margin-bottom: 0.2rem;
+    }
+    .edu-school { font-size: 0.8rem; color: var(--ink-soft); }
+
+    /* ── SKILLS ── */
+    #skills-section { padding: 6rem 4rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .skills-inner { max-width: 1100px; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .skill-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem;
+      transition: border-color 0.25s;
+    }
+    .skill-card:hover { border-color: var(--teal); }
+    .skill-emoji { font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .skill-name {
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink); margin-bottom: 0.4rem;
+    }
+    .skill-desc { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.7; }
+
+    /* ── HOBBIES ── */
+    #hobbies { padding: 5rem 4rem; background: var(--surface); }
+    .hobbies-inner { max-width: 1100px; }
+    .hobby-pills { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.5rem; }
+    .hobby-pill {
+      display: flex; align-items: center; gap: 0.6rem;
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.82rem; color: var(--ink-soft);
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+    .hobby-pill:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+    .hobby-pill span { font-size: 1rem; }
+
+    /* ── REFERENCES ── */
+    #references { padding: 6rem 4rem; }
+    .ref-inner { max-width: 1100px; }
+    .ref-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .ref-card {
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 2rem; display: flex; align-items: flex-start; gap: 1.2rem;
+    }
+    .ref-avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal-light); border: 1px solid var(--teal-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 1.1rem; color: var(--teal);
+    }
+    .ref-name {
+      font-family: var(--font-serif); font-size: 1.05rem;
+      font-weight: 400; color: var(--ink); margin-bottom: 0.2rem;
+    }
+    .ref-phone { font-size: 0.82rem; color: var(--ink-soft); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 960px) {
+      .page-hero { padding: 6rem 1.5rem 3rem; min-height: auto; }
+      .page-hero-sub { display: none; }
+      #about { padding: 4rem 1.5rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-left-sticky { position: static; }
+      .photo-frame { max-width: 260px; margin: 2rem auto 0; border-radius: 80px 80px 24px 80px; }
+      #stats { padding: 4rem 1.5rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      #experience { padding: 4rem 1.5rem; }
+      .exp-grid { grid-template-columns: 1fr; }
+      #leadership-section { padding: 4rem 1.5rem; }
+      .lead-grid { grid-template-columns: 1fr; }
+      #education { padding: 4rem 1.5rem; }
+      .edu-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      #skills-section { padding: 4rem 1.5rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      #hobbies { padding: 4rem 1.5rem; }
+      #references { padding: 4rem 1.5rem; }
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">Sandra <em style="font-style:italic; font-weight:600; color:#d4a89a;">Mutanu</em></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html#cv-download" class="nav-cv-btn">Download CV</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-hero-eyebrow">About me</p>
+      <h1>Disciplined by training,<br>driven by <em>people.</em></h1>
+      <p class="page-hero-sub">Physiotherapy student, school representative, and community advocate — committed to healthcare that is grounded in both science and humanity.</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+
+      <div class="about-left-sticky reveal">
+        <p class="section-label">The person</p>
+        <h2 class="section-title">Sandra<br><em>Mutanu</em></h2>
+
+        <div class="photo-frame">
+          <img src="2.png" alt="Sandra Mutanu" draggable="false" />
+          <div class="photo-badge">
+            <div class="photo-badge-dot"></div>
+            <span class="photo-badge-text">Open to opportunities</span>
+          </div>
+        </div>
+
+        <div class="about-contact-strip">
+          <a href="tel:+254714523388" class="contact-line">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+            +254 0714 523 388
+          </a>
+          <a href="mailto:sanmutanu@gmail.com" class="contact-line">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            sanmutanu@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p class="about-intro reveal">
+          I am Musembi Sandra Mutanu — a physiotherapy student, school representative, and someone who believes that care without leadership is incomplete.
+        </p>
+        <p class="about-body reveal reveal-delay-1">
+          Currently in my second year of a Bachelor of Science in Physiotherapy at Amref International University, I have built my academic and professional identity around two convictions: that excellent clinical practice demands continuous learning, and that the best healthcare professionals are also effective advocates for the people around them.
+        </p>
+
+        <div class="about-pull reveal reveal-delay-2">
+          <p>"Leadership, for me, has never been about a title. It is about choosing to show up for the people in your space — whether that is a ward, a classroom, or a swimming pool."</p>
+        </div>
+
+        <p class="about-body reveal reveal-delay-2">
+          As School Representative for the Faculty of Medical Sciences, I serve as the bridge between students and the institution — raising concerns, driving welfare initiatives, and ensuring that the student experience reflects the quality of care we aspire to deliver as future clinicians. Beyond the classroom, I advocate for sexual and reproductive health rights through the AMREF AM You SRHR Club and the Jonica Foundation, and champion mental wellness as Vice Secretary of the university's Mental Health Club.
+        </p>
+        <p class="about-body reveal reveal-delay-3">
+          My clinical experience — across M.P. Shah Hospital in Nairobi and Mwai Kibaki Referral Hospital in Othaya — has grounded my academic knowledge in real patient encounters, giving me an early and honest view of how healthcare systems work under pressure. I return to every rotation sharper, more empathetic, and more committed than before.
+        </p>
+
+        <div class="about-tags reveal">
+          <span class="tag">Physiotherapy</span>
+          <span class="tag">Clinical Practice</span>
+          <span class="tag">Patient-Centred Care</span>
+          <span class="tag">Academic Writing</span>
+          <span class="tag teal">School Representative</span>
+          <span class="tag teal">Student Advocacy</span>
+          <span class="tag teal">SRHR Advocate</span>
+          <span class="tag teal">Mental Health</span>
+          <span class="tag teal">Team Leadership</span>
+        </div>
+
+        <div style="margin-top:3rem;" class="reveal">
+          <a href="contact.html" class="btn-teal" style="display:inline-flex;">Get in touch →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section id="stats">
+    <div class="stats-grid">
+      <div class="stat-block reveal">
+        <div class="stat-big">2<span>+</span></div>
+        <div class="stat-label">Years of clinical training</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-1">
+        <div class="stat-big">2</div>
+        <div class="stat-label">Hospital rotations completed</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-2">
+        <div class="stat-big">5<span>+</span></div>
+        <div class="stat-label">Leadership roles held</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-3">
+        <div class="stat-big">3</div>
+        <div class="stat-label">Counties — community health reach</div>
+      </div>
+    </div>
+  </section>
+
+ <!-- WORK EXPERIENCE -->
+  <section id="experience">
+    <div class="exp-inner">
+      <p class="section-label reveal">Work & Project Experience</p>
+      <h2 class="section-title reveal">Where I have <em>served.</em></h2>
+      <div class="exp-grid">
+
+        <div class="exp-card reveal">
+          <div class="exp-logo-wrap">
+            <img src="mp.png" alt="M.P. Shah Hospital logo">
+          </div>
+          <div class="exp-head">
+            <div class="exp-period">May 2024 – August 2024</div>
+            <div class="exp-title">Clinical Rotation</div>
+            <div class="exp-org">M.P. Shah Hospital — Nairobi, Kenya</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Gained hands-on clinical experience in patient care and hospital operations across multiple departments.</li>
+            <li>Assisted medical and physiotherapy staff in daily ward rounds, diagnostics, and treatment procedures.</li>
+            <li>Developed an understanding of multidisciplinary team dynamics in a high-volume private hospital setting.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card reveal reveal-delay-1">
+          <div class="exp-logo-wrap">
+            <img src="mwai.png" alt="Mwai Kibaki Referral Hospital logo">
+          </div>
+          <div class="exp-head">
+            <div class="exp-period">May 2025 – August 2025</div>
+            <div class="exp-title">Clinical Rotation</div>
+            <div class="exp-org">Mwai Kibaki Referral Hospital — Othaya, Nyeri</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Participated in clinical training across multiple departments including outpatient and inpatient physiotherapy.</li>
+            <li>Supported healthcare professionals in delivering patient-centred care in a county referral hospital context.</li>
+            <li>Strengthened practical physiotherapy knowledge through direct observation and supervised patient interaction.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card reveal reveal-delay-2">
+          <div class="exp-logo-wrap">
+            <img src="Nation.png" alt="Nation Media Group logo">
+          </div>
+          <div class="exp-head">
+            <div class="exp-period">2026 – 2027</div>
+            <div class="exp-title">Event Planner & Coordinator — Amref Cultural Week</div>
+            <div class="exp-org">Nation Media Group</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Partnered with Nation Media to plan, coordinate, and execute the Amref Cultural Week, achieving massive turnout and widespread engagement across the university.</li>
+            <li>Delivered a logistically flawless event that celebrated diversity and fostered community cohesion.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card reveal reveal-delay-3">
+          <div class="exp-logo-wrap">
+            <img src="amref.png" alt="Amref Health Africa logo">
+          </div>
+          <div class="exp-head">
+            <div class="exp-period">Nairobi · Kiambu · Machakos</div>
+            <div class="exp-title">Community Health Project Collaborator</div>
+            <div class="exp-org">Amref Health Africa</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Facilitated deployment and training of community health providers across three counties to expand grassroots healthcare access.</li>
+            <li>Achieved seamless adoption of mobile learning platforms among providers, integrating digital tools with physical training to enhance service delivery.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership-section">
+    <div class="lead-inner">
+      <p class="section-label reveal">Leadership Experience</p>
+      <h2 class="section-title reveal">Roles that <em>shaped me.</em></h2>
+      <div class="lead-grid">
+
+        <div class="lead-card reveal">
+          <div class="lead-icon">🏛️</div>
+          <div class="lead-period">2026 – 2027</div>
+          <div class="lead-title">School Representative — Faculty of Medical Sciences</div>
+          <div class="lead-org">Amref International University</div>
+          <ul class="lead-bullets">
+            <li>Amplified the student voice in critical academic and administrative forums, ensuring student perspectives directly shaped institutional decisions.</li>
+            <li>Championed student welfare initiatives that measurably improved academic engagement and campus life.</li>
+            <li>Built strong, collaborative communication channels between the student body, faculty heads, and university administration.</li>
+          </ul>
+        </div>
+
+        <div class="lead-card reveal reveal-delay-1">
+          <div class="lead-icon">🧠</div>
+          <div class="lead-period">2026 – 2027</div>
+          <div class="lead-title">Vice Secretary — Mental Health Club</div>
+          <div class="lead-org">Amref International University</div>
+          <ul class="lead-bullets">
+            <li>Spearheaded the execution of multiple wellness-focused nature trails, boosting mental health awareness and campus participation.</li>
+            <li>Established recurring educational talks that provided safe, open spaces for students to discuss mental well-being and seek support.</li>
+          </ul>
+        </div>
+
+        <div class="lead-card reveal reveal-delay-2">
+          <div class="lead-icon">🎗️</div>
+          <div class="lead-period">2025 – Present</div>
+          <div class="lead-title">Program Coordinator & SRHR Advocate</div>
+          <div class="lead-org">AMREF AM You SRHR Club</div>
+          <ul class="lead-bullets">
+            <li>Organised multiple high-impact panel discussions and educational talks centered on Sexual and Reproductive Health Rights.</li>
+            <li>Coordinated peer-led advocacy initiatives, resulting in a more informed and engaged student community.</li>
+          </ul>
+        </div>
+
+        <div class="lead-card reveal reveal-delay-3">
+          <div class="lead-icon">🌍</div>
+          <div class="lead-period">2025 – Present</div>
+          <div class="lead-title">SRHR Ambassador</div>
+          <div class="lead-org">Jonica Foundation</div>
+          <ul class="lead-bullets">
+            <li>Championed community youth advocacy campaigns, demystifying reproductive health topics and driving proactive wellness practices among peers.</li>
+          </ul>
+        </div>
+
+        <div class="lead-card reveal">
+          <div class="lead-icon">🏊‍♀️</div>
+          <div class="lead-period">2021 – 2022</div>
+          <div class="lead-title">Swimming Captain</div>
+          <div class="lead-org">Maryhill Girls High School</div>
+          <ul class="lead-bullets">
+            <li>Led the school swimming team, coordinating training sessions and sustaining team motivation through a competitive season.</li>
+            <li>Represented the team in inter-school competitions and served as a role model for discipline and sportsmanship.</li>
+            <li>Promoted a culture of team spirit and mutual accountability among squad members.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="edu-inner">
+      <p class="section-label reveal">Education</p>
+      <h2 class="section-title reveal">Academic <em>foundation.</em></h2>
+      <div class="edu-list">
+
+        <div class="edu-item reveal">
+          <div class="edu-years">2023 – 2027</div>
+          <div>
+            <div class="edu-name">Amref International University</div>
+            <div class="edu-qualification">Bachelor of Science in Physiotherapy</div>
+            <div class="edu-school">Nairobi, Kenya</div>
+          </div>
+        </div>
+
+        <div class="edu-item reveal reveal-delay-1">
+          <div class="edu-years">2019 – 2022</div>
+          <div>
+            <div class="edu-name">Maryhill Girls High School</div>
+            <div class="edu-qualification">Kenya Certificate of Secondary Education (KCSE)</div>
+            <div class="edu-school">Thika, Kenya</div>
+          </div>
+        </div>
+
+        <div class="edu-item reveal reveal-delay-2">
+          <div class="edu-years">2014 – 2018</div>
+          <div>
+            <div class="edu-name">ACK Wote Township Primary School</div>
+            <div class="edu-qualification">Kenya Certificate of Primary Education (KCPE)</div>
+            <div class="edu-school">Makueni County, Kenya</div>
+          </div>
+        </div>
+
+        <div class="edu-item reveal reveal-delay-3">
+          <div class="edu-years">2011 – 2014</div>
+          <div>
+            <div class="edu-name">Aga Khan Primary School</div>
+            <div class="edu-school">Kenya</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills-section">
+    <div class="skills-inner">
+      <p class="section-label reveal">Skills</p>
+      <h2 class="section-title reveal">What I bring to the <em>table.</em></h2>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-emoji">🎯</div>
+          <div class="skill-name">Leadership &amp; Advocacy</div>
+          <div class="skill-desc">Student representation, SRHR advocacy, and driving change through structured dialogue and community mobilisation.</div>
+        </div>
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-emoji">🤝</div>
+          <div class="skill-name">Project Management</div>
+          <div class="skill-desc">Event planning, program coordination, and stakeholder engagement across campus and community settings.</div>
+        </div>
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-emoji">🧠</div>
+          <div class="skill-name">Clinical Knowledge</div>
+          <div class="skill-desc">Grounded in physiotherapy principles and reinforced through two hospital rotation placements.</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-emoji">📱</div>
+          <div class="skill-name">Digital Health Integration</div>
+          <div class="skill-desc">Mobile learning platform training and community health provider deployment across multiple counties.</div>
+        </div>
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-emoji">✍️</div>
+          <div class="skill-name">Research &amp; Academic Writing</div>
+          <div class="skill-desc">Skilled at synthesising information clearly and producing structured, evidence-based written work.</div>
+        </div>
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-emoji">💬</div>
+          <div class="skill-name">Communication</div>
+          <div class="skill-desc">Clear and empathetic communicator — equally comfortable addressing peers, faculty, or patients.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section id="hobbies">
+    <div class="hobbies-inner">
+      <p class="section-label reveal">Outside the clinic</p>
+      <h2 class="section-title reveal">Interests &amp; <em>pursuits.</em></h2>
+      <div class="hobby-pills">
+        <div class="hobby-pill reveal"><span>🏊‍♀️</span> Swimming</div>
+        <div class="hobby-pill reveal reveal-delay-1"><span>🌿</span> Outdoor Activities &amp; Adventure</div>
+        <div class="hobby-pill reveal reveal-delay-2"><span>👥</span> Team-Based Activities</div>
+        <div class="hobby-pill reveal reveal-delay-3"><span>📚</span> Reading &amp; Research</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section id="references">
+    <div class="ref-inner">
+      <p class="section-label reveal">References</p>
+      <h2 class="section-title reveal">Available upon <em>request.</em></h2>
+      <div class="ref-grid">
+
+        <div class="ref-card reveal">
+          <div class="ref-avatar">IK</div>
+          <div>
+            <div class="ref-name">Irene Katunge</div>
+            <div class="ref-phone">+254 717 666 255</div>
+          </div>
+        </div>
+
+        <div class="ref-card reveal reveal-delay-1">
+          <div class="ref-avatar">NJ</div>
+          <div>
+            <div class="ref-name">Najma Ilma Justine</div>
+            <div class="ref-phone">+254 757 189 072</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Sandra Mutanu</div>
+    <div class="footer-copy">© 2026 — All rights reserved</div>
+    <div class="footer-links">
+      <a href="#" class="footer-link">LinkedIn</a>
+      <a href="#" class="footer-link">Twitter</a>
+      <a href="#" class="footer-link">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
